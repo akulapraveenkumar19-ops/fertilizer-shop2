@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f8f2;
+    padding:15px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+}
+
+button{
+    padding:5px 10px;
+    margin:5px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartList"></div>
+    
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="checkout()">Checkout (WhatsApp)</button>
+    <button onclick="window.location.href='products.html'">Continue Shopping</button>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartList = document.getElementById("cartList");
+let total = 0;
+
+cart.forEach((item, index)=>{
+    total += item.price * item.qty;
+
+    let div = document.createElement("div");
+    div.classList.add("card");
+
+    div.innerHTML = `
+        <h3>${item.name}</h3>
+        <p>₹${item.price} x ${item.qty}</p>
+
+        <button onclick="changeQty(${index},1)">+</button>
+        <button onclick="changeQty(${index},-1)">-</button>
+        <button onclick="removeItem(${index})">Remove</button>
+    `;
+
+    cartList.appendChild(div);
+});
+
+document.getElementById("total").innerText = total;
+
+function changeQty(index, change){
+    cart[index].qty += change;
+
+    if(cart[index].qty <= 0){
+        cart.splice(index,1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+function checkout(){
+
+    let message = "Order Details:%0A";
+
+    cart.forEach(item=>{
+        message += `${item.name} x ${item.qty} = ₹${item.price * item.qty}%0A`;
+    });
+
+    message += `Total: ₹${total}`;
+
+    window.open(`https://wa.me/919603699505?text=${message}`);
+}
+
+</script>
+
+</body>
+</html>

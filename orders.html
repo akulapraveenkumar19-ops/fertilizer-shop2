@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order History</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f4f8f2;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📦 Order History</h2>
+    <div id="ordersList"></div>
+    <button onclick="window.location.href='index.html'">🏠 Back to Home</button>
+</div>
+
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let list = document.getElementById("ordersList");
+
+if(orders.length === 0){
+    list.innerHTML = "<p>No orders yet</p>";
+}else{
+    orders.reverse().forEach(order=>{
+        let div = document.createElement("div");
+        div.classList.add("card");
+
+        div.innerHTML = `
+            <h3>${order.product}</h3>
+            <p>₹${order.price}</p>
+            <p>Name: ${order.name}</p>
+            <p>Phone: ${order.phone}</p>
+            <p>${order.date}</p>
+        `;
+
+        list.appendChild(div);
+    });
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Product</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f8f2;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    max-width:400px;
+    margin:auto;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#4caf50;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Buy Product</h2>
+
+    <p><b>Product:</b> <span id="pname"></span></p>
+    <p><b>Price:</b> ₹<span id="pprice"></span></p>
+
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="number" id="phone" placeholder="Phone Number" required>
+    <input type="text" id="address" placeholder="Address" required>
+
+    <button onclick="placeOrder()">Place Order (WhatsApp)</button>
+    <button onclick="callNow()">📞 Call Shop</button>
+    <button onclick="goToSuccess()">✅ I Have Paid</button>
+    <button onclick="window.location.href='index.html'">🏠 Back to Home</button>
+</div>
+
+<script>
+document.getElementById("pname").innerText = localStorage.getItem("productName");
+document.getElementById("pprice").innerText = localStorage.getItem("productPrice");
+
+function goToSuccess(){
+    window.location.href = "success.html";
+    let message = `🛒 New Order:%0A
+Product:${product}%0APrice:₹${price}%0A
+Name:${name}%0APhone:${phone}%0AAddress:${address}%0A
+Status: Payment Pending`;
+
+window.open(`https://wa.me/919603699505?text=${message}`);
+}
+</script>
+
+</body>
+</html>

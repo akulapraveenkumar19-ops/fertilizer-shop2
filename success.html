@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Success</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#e8f5e9;
+    text-align:center;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    max-width:350px;
+    margin:auto;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>✅ Payment Successful</h2>
+    <p>Thank you for your order!</p>
+
+    <button onclick="notifyShop()">Notify Shop (WhatsApp)</button>
+</div>
+
+<script>
+
+function notifyShop(){
+
+    let payment = JSON.parse(localStorage.getItem("payment"));
+
+    let message = `Payment Done:%0AProduct:${payment.product}%0AAmount:₹${payment.price}`;
+
+    window.open(`https://wa.me/919603699505?text=${message}`);
+
+    // update status
+    payment.status = "Paid";
+    localStorage.setItem("payment", JSON.stringify(payment));
+}
+</script>
+
+</body>
+</html>
